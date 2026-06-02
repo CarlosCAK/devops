@@ -17,7 +17,13 @@ resource "aws_instance" "app_server" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = "t2.micro"
   key_name = "iac-first-key-pair"
+  # user_data = <<-EOF
+  # #!/bin/bash
+  # cd /home/ubuntu
+  # echo "<h1>Terraformzada</h1>" > index.html
+  # nohup busybox httpd -f -p 8080 > /home/ubuntu/server.log 2>&1 &
+  # EOF
   tags = {
-    Name = "learn-terraform"
+    Name = "terraform-aws-t"
   }
 }
